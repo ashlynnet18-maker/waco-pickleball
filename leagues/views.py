@@ -96,8 +96,10 @@ def score_window(game, now):
 
 @transaction.atomic
 def score(request, pk):
+    division = get_object_or_404(
+        Division.objects.select_for_update(of=('self',)), sessions__matches__pk=pk
+    )
     game = get_object_or_404(Game.objects.select_related('session__division'), pk=pk)
-    division = game.session.division
     role = access(request, division)
     if role != 'organizer' and (role not in game.participants or not score_window(game, timezone.now())):
         raise PermissionDenied
@@ -123,7 +125,7 @@ def score(request, pk):
 @require_POST
 @transaction.atomic
 def schedule(request, pk):
-    division = get_object_or_404(Division, pk=pk)
+    division = get_object_or_404(Division.objects.select_for_update(), pk=pk)
     query = Game.objects.filter(session__division=division)
     games = list(query.select_related('a', 'b', 'session'))
     action = request.POST.get('action')

@@ -36,7 +36,7 @@ Open http://127.0.0.1:8000/. Click **Organizer** and sign in with the username a
 - Scramble prioritizes unused partnerships and tries to distribute games evenly. It requires every pair to partner at least once across the regular schedule. It can use repeated partnerships when a roster or target calls for extras. Scramble game totals per player may differ.
 - The default leaderboard sorts by wins, fewer losses, points scored, then point differential (points scored minus points allowed). A division can rank by total points first. Exact ties display the same rank. When a tie affects bracket seeding, earlier roster entry is the deterministic tiebreaker.
 - Games default to 11 points with a one-point margin, with an organizer setting for win-by-two. Score edits that would affect a generated later round require clearing unscored playoffs first. Once dependent playoff scores exist, corrections would need a dedicated organizer workflow.
-- Roster and score data are stored in SQLite. The setup above uses Django's local development server. For a phone demo on the same trusted network, start it with `DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost,YOUR_MAC_LAN_IP python manage.py runserver 0.0.0.0:8000`, then open `http://YOUR_MAC_LAN_IP:8000/` on your phone. This project has no hosted deployment.
+- Roster and score data are stored in SQLite. The setup above uses Django's local development server. For a phone demo on the same trusted network, start it with `DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost,YOUR_MAC_LAN_IP python manage.py runserver 0.0.0.0:8000`, then open `http://YOUR_MAC_LAN_IP:8000/` on your phone. Use the Render instructions below for a public link.
 
 ## Where the code lives
 
@@ -44,3 +44,35 @@ Open http://127.0.0.1:8000/. Click **Organizer** and sign in with the username a
 - `leagues/scheduling.py` generates matchups, assigns courts, and calculates standings and playoff rounds.
 - `leagues/views.py` handles code access, organizer actions, and scores.
 - `templates/` and `static/courts.css` define the browser interface.
+
+## Deploy to Render
+
+1. Unzip the package and push the contents of `waco_pickleball` to a GitHub
+   repository. Put `render.yaml` and `manage.py` at the repository root.
+   Render can connect to a private GitHub repository.
+2. In the [Render Dashboard](https://dashboard.render.com/), select
+   **New → Blueprint**, connect the repository, and click **Deploy Blueprint**.
+   The Blueprint creates a Python web service and a Postgres database on the
+   free plans, connects them, and generates the Django secret. The build
+   installs dependencies, collects static files, and applies migrations.
+3. Open the web service's **Environment** page and add these variables if
+   you need an organizer account and demo league:
+   - `DJANGO_SUPERUSER_USERNAME` with your chosen organizer username
+   - `DJANGO_SUPERUSER_PASSWORD` with a strong, unique password
+   - `SEED_DEMO_LEAGUE` set to `1` if you want sample data
+4. Select **Save, rebuild, and deploy**. Once the build succeeds, remove
+   those optional variables from Render and save. The account and demo data
+   remain in Postgres. Repeated builds leave an existing organizer password
+   and the demo league as they are.
+5. Open the public URL from the Render web service page. For the demo codes,
+   sign in at `/admin/` and open **Divisions → Demo · Monday Night League**.
+   Share the public homepage and spectator code with your instructor. Spectators
+   enter the code without a Django account. For score entry, use the player
+   code and a roster PIN within the demo league's Waco-time scoring window.
+   Seed the demo league on the day you plan to demonstrate player scoring.
+
+Render's free web service sleeps after 15 minutes of inactivity. Open it
+before a live demo to let it wake up. Free Postgres expires 30 days after
+creation. The source ZIP contains no SQLite database. If you already entered
+league data locally, keep that database and transfer it separately before
+seeding the hosted database.
