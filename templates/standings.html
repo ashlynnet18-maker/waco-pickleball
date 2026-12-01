@@ -1,0 +1,10 @@
+<div class="table-scroll">
+<table>
+  <thead><tr><th scope="col">Rank</th><th scope="col">Entry</th><th scope="col">Wins</th><th scope="col">Losses</th><th scope="col">Points</th><th scope="col">Diff.</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr><td>{{ row.rank }}</td><th scope="row">{{ row.entry }}</th><td>{{ row.wins }}</td><td>{{ row.losses }}</td><td>{{ row.points }}</td><td>{{ row.diff }}</td></tr>
+  {% empty %}<tr><td colspan="6">No roster entries yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>

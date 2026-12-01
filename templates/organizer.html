@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Organizer · Waco Pickleball{% endblock %}
+{% block content %}
+<div class="heading">
+  <h1>Organizer</h1>
+  <a class="button" href="{% url 'admin:leagues_division_add' %}">New division</a>
+  <a class="secondary" href="{% url 'admin:index' %}">Admin</a>
+  <form method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button class="secondary">Sign out</button></form>
+</div>
+<div class="cards">
+  {% for division in divisions %}
+    <article><h2><a href="{% url 'division' division.pk %}">{{ division.name }}</a></h2>
+      <p>{{ division.get_level_display }} · {{ division.get_format_display }}</p>
+    </article>
+  {% empty %}<p>Create a division to add its roster and sessions.</p>{% endfor %}
+</div>
+{% endblock %}

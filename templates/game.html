@@ -1,0 +1,6 @@
+<article class="game">
+  <p class="slot">{{ game.starts|date:"g:i A" }} · Court {{ game.court }} · Round {{ game.round_number }}{% if game.stage %} · Playoff stage {{ game.stage }}{% endif %}</p>
+  <div><span>{{ game.side_a }}</span><strong>{{ game.score_a|default_if_none:"–" }}</strong></div>
+  <div><span>{{ game.side_b }}</span><strong>{{ game.score_b|default_if_none:"–" }}</strong></div>
+  {% if game.can_score %}<a href="{% url 'score' game.pk %}">{% if game.score_a != None %}Correct score{% else %}Enter score{% endif %}</a>{% endif %}
+</article>

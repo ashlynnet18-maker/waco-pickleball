@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{% url 'division' division.pk %}">Back to {{ division.name }}</a>
+<h1>Final score</h1>
+<p>{{ game.starts|date:"M j, g:i A" }} · Court {{ game.court }}</p>
+<form method="post" class="panel score-form">
+  {% csrf_token %}{{ form.as_p }}
+  <button>Save score</button>
+</form>
+{% endblock %}

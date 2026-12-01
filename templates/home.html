@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="venue">Waco Regional Tennis Center</p>
+    <h1>Pickleball leagues</h1>
+    <p>Enter your division's player or spectator code to see schedules, final scores, and standings.</p>
+    <form method="post" class="access">
+      {% csrf_token %}{{ form.as_p }}
+      <button>Open division</button>
+    </form>
+  </div>
+  <div class="court" aria-hidden="true"><div></div></div>
+</section>
+{% endblock %}
